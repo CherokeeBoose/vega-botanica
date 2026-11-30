@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Instinct &middot; Tell us what you think</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --ink:#0B0A08; --ink-2:#121010;
+    --gold:#C49A4A; --gold-hi:#E6CE9A; --gold-lo:#6E5528;
+    --cream:#EDE7DC; --muted:#9A9184;
+    --display:"Bodoni Moda","Didot",Georgia,serif;
+    --body:"Jost","Futura",system-ui,sans-serif;
+    color-scheme: dark;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--ink); color:var(--cream); font-family:var(--body); font-weight:300; }
+  .wrap{ max-width:30rem; margin:0 auto; padding:2.5rem max(16px, env(safe-area-inset-left,0px)) 4rem; text-align:center; }
+  .logo{ width:92px; height:auto; margin:0 auto 1.1rem; display:block; opacity:.95; }
+  h1{ font-family:var(--display); font-weight:400; font-size:2rem; letter-spacing:.1em; margin:.2rem 0 .3rem; }
+  .lede{ font-family:var(--display); font-style:italic; color:var(--gold-hi); font-size:1.0625rem; margin:0 0 .4rem; }
+  .sub{ font-size:.8125rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin:0 0 2rem; }
+  .q{ margin:0 0 1.9rem; text-align:left; }
+  .q-label{ font-size:.75rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin:0 0 .5rem; }
+  .q-text{ font-size:1.0625rem; line-height:1.55; margin:0 0 .9rem; color:var(--cream); }
+  .scale{ display:flex; gap:.5rem; }
+  .scale button{
+    flex:1; padding:.85rem 0; font-family:var(--body); font-weight:400; font-size:1.0625rem;
+    background:var(--ink-2); color:var(--cream); border:1px solid var(--gold-lo); cursor:pointer;
+    transition:background .2s, border-color .2s;
+  }
+  .scale button:hover{ border-color:var(--gold); }
+  .scale button.sel{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:500; }
+  .ends{ display:flex; justify-content:space-between; margin-top:.4rem;
+         font-size:.75rem; letter-spacing:.08em; color:var(--muted); }
+  textarea, input[type=email]{
+    width:100%; background:var(--ink-2); color:var(--cream); border:1px solid var(--gold-lo);
+    font-family:var(--body); font-weight:300; font-size:1rem; padding:.8rem .9rem;
+  }
+  textarea{ min-height:4.5rem; resize:vertical; }
+  textarea:focus, input:focus{ outline:none; border-color:var(--gold-hi); }
+  .opt{ font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .send{
+    width:100%; margin-top:.4rem; padding:1.05rem 0;
+    font-family:var(--body); font-weight:500; font-size:.875rem; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--gold-hi); background:transparent; border:1px solid var(--gold-lo); cursor:pointer;
+    transition:background .3s, color .3s;
+  }
+  .send:hover{ background:var(--gold); border-color:var(--gold); color:var(--ink); }
+  .send[disabled]{ opacity:.5; cursor:default; }
+  .note{ min-height:1.3em; font-size:.9375rem; margin-top:.9rem; color:var(--muted); }
+  .note.err{ color:#D9A05B; }
+  #done{ display:none; }
+  #done .big{ font-family:var(--display); font-style:italic; font-size:1.375rem; color:var(--gold-hi); line-height:1.5; }
+  .rule{ width:120px; height:1px; margin:1.6rem auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="assets/logo-gold.png" alt="Vega Botanica">
+  <h1>INSTINCT</h1>
+  <p class="lede">Sometimes the body senses what the mind has yet to discover.</p>
+  <p class="sub">Three questions &middot; thirty seconds</p>
+
+  <form id="f" novalidate>
+    <div class="q">
+      <p class="q-label">One</p>
+      <p class="q-text">Your first impression of Instinct?</p>
+      <div class="scale" data-q="impression">
+        <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
+      </div>
+      <div class="ends"><span>Not for me</span><span>Obsessed</span></div>
+    </div>
+
+    <div class="q">
+      <p class="q-label">Two</p>
+      <p class="q-text">How likely are you to purchase a full bottle?</p>
+      <div class="scale" data-q="purchase">
+        <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
+      </div>
+      <div class="ends"><span>Unlikely</span><span>Take my money</span></div>
+    </div>
+
+    <div class="q">
+      <p class="q-label">Three</p>
+      <p class="q-text">When you choose a fragrance, how much does it matter that it&rsquo;s made from real botanicals rather than lab-made synthetic molecules &mdash; the Sauvage or Baccarat&nbsp;Rouge&nbsp;540 school?</p>
+      <div class="scale" data-q="botanical">
+        <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
+      </div>
+      <div class="ends"><span>Doesn&rsquo;t matter</span><span>Essential</span></div>
+    </div>
+
+    <div class="q">
+      <p class="q-label">If you like <span class="opt">&middot; optional</span></p>
+      <p class="q-text">What did it remind you of?</p>
+      <textarea id="memory" maxlength="500" placeholder="A place, a person, a season&hellip;"></textarea>
+    </div>
+
+    <div class="q">
+      <p class="q-label">Hear about the first pour <span class="opt">&middot; optional</span></p>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+    </div>
+
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <button class="send" type="submit">Send</button>
+    <p class="note" id="note"></p>
+  </form>
+
+  <div id="done">
+    <div class="rule"></div>
+    <p class="big">Thank you. Your nose just helped shape what Instinct becomes.</p>
+    <p class="sub" style="margin-top:1.4rem;">vegabotanica.com</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = "REPLACE_WITH_WEB3FORMS_KEY";
+  var answers = {};
+  document.querySelectorAll('.scale').forEach(function(sc){
+    sc.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      sc.querySelectorAll('button').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      answers[sc.dataset.q] = b.textContent;
+    });
+  });
+  var form = document.getElementById('f'), note = document.getElementById('note');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    note.classList.remove('err');
+    if(!answers.impression || !answers.purchase || !answers.botanical){
+      note.textContent = 'Please answer the three scales above.'; note.classList.add('err'); return;
+    }
+    if(form.querySelector('[name=botcheck]').checked) return;
+    var btn = form.querySelector('.send'); btn.disabled = true; note.textContent = 'Sending…';
+    var payload = {
+      access_key: KEY,
+      subject: 'Instinct sample feedback',
+      from_name: 'Instinct Survey',
+      impression_1to5: answers.impression,
+      purchase_likelihood_1to5: answers.purchase,
+      botanical_importance_1to5: answers.botanical,
+      reminded_of: document.getElementById('memory').value || '(blank)',
+      email_optin: document.getElementById('email').value || '(none)'
+    };
+    fetch('https://api.web3forms.com/submit', {
+      method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if(j.success){ form.style.display='none'; document.getElementById('done').style.display='block'; }
+      else { throw new Error(j.message || 'rejected'); }
+    }).catch(function(){
+      btn.disabled = false;
+      note.textContent = 'That didn’t go through — tell us at the table, or email help@vegabotanica.com.';
+      note.classList.add('err');
+    });
+  });
+})();
+</script>
+</body>
+</html>
