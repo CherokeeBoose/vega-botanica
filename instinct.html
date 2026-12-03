@@ -46,7 +46,7 @@
   }
   .chips button:hover{ border-color:var(--gold); }
   .chips button.sel{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:400; }
-  textarea, input[type=email]{
+  textarea, input[type=email], input[type=text]{
     width:100%; background:var(--ink-2); color:var(--cream); border:1px solid var(--gold-lo);
     font-family:var(--body); font-weight:300; font-size:1rem; padding:.8rem .9rem;
   }
@@ -118,6 +118,12 @@
     </div>
 
     <div class="q">
+      <p class="q-label">Five</p>
+      <p class="q-text">What&rsquo;s your favorite fragrance &mdash; from anyone, any brand?</p>
+      <input type="text" id="fav" maxlength="120" placeholder="Name it, we won&rsquo;t be jealous">
+    </div>
+
+    <div class="q">
       <p class="q-label">If you like <span class="opt">&middot; optional</span></p>
       <p class="q-text">What did it remind you of?</p>
       <textarea id="memory" maxlength="500" placeholder="A place, a person, a season&hellip;"></textarea>
@@ -172,6 +178,7 @@
       purchase_likelihood_1to5: answers.purchase,
       botanical_importance_1to5: answers.botanical,
       future_scents: [].map.call(document.querySelectorAll('#chips .sel'), function(b){ return b.textContent; }).join('; ') || '(none)',
+      favorite_fragrance: document.getElementById('fav').value || '(blank)',
       reminded_of: document.getElementById('memory').value || '(blank)',
       email_optin: document.getElementById('email').value || '(none)'
     };
