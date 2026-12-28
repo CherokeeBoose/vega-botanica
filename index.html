@@ -72,6 +72,7 @@
   --gold:     #C49A4A;
   --gold-hi:  #E6CE9A;
   --gold-lo:  #6E5528;
+  --gold-line:#7D612E;  /* form-control borders: ≥3:1 against the ink (WCAG 1.4.11) */
   --cream:    #EDE7DC;
   --muted:    #999083;
 
@@ -369,6 +370,18 @@ section{ position:relative; }
   background:var(--ink-2);
 }
 .film video{ width:100%; }
+
+/* pause control for auto-playing video (WCAG 2.2.2) */
+.vid-toggle{
+  position:absolute; right:.6rem; bottom:.6rem; z-index:2;
+  margin:0; padding:.35rem .75rem; align-self:auto;
+  font-family:var(--body); font-weight:500;
+  font-size:.625rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--cream); background:rgba(11,10,8,.65);
+  border:1px solid rgba(196,154,74,.45); cursor:pointer;
+}
+.vid-toggle:hover{ background:rgba(11,10,8,.88); color:var(--gold-hi); border-color:var(--gold); }
+.vid-toggle--contact{ right:var(--gutter); bottom:1.1rem; }
 .film figcaption{
   padding:.7rem .9rem;
   border-top:1px solid rgba(196,154,74,.16);
@@ -410,11 +423,11 @@ form{ display:flex; flex-direction:column; gap:1rem; width:100%; max-width:26rem
   width:100%;
   font-family:var(--body); font-weight:300; font-size:1.125rem; color:var(--cream);
   background:rgba(0,0,0,.5);
-  border:0; border-bottom:1px solid var(--gold-lo);
+  border:0; border-bottom:1px solid var(--gold-line);
   padding:.65rem .1rem;
   transition:border-color .25s ease;
 }
-.field input::placeholder{ color:#6A6359; }
+.field input::placeholder{ color:var(--muted); }
 .field input:hover{ border-bottom-color:var(--gold); }
 .field input:focus{ outline:0; border-bottom-color:var(--gold-hi); }
 
@@ -425,7 +438,7 @@ button{
   font-size:.8125rem; letter-spacing:.32em; text-transform:uppercase;
   color:var(--gold-hi);
   background:transparent;
-  border:1px solid var(--gold-lo);
+  border:1px solid var(--gold-line);
   padding:1rem 2.5rem 1rem 2.82rem;
   cursor:pointer;
   transition:background-color .3s ease, color .3s ease, border-color .3s ease;
@@ -508,7 +521,7 @@ form.is-done + .fineprint{ display:none; }
   width:100%;
   font-family:var(--body); font-weight:300; font-size:1.125rem; color:var(--cream);
   background:rgba(0,0,0,.5);
-  border:0; border-bottom:1px solid var(--gold-lo); border-radius:0;
+  border:0; border-bottom:1px solid var(--gold-line); border-radius:0;
   padding:.65rem .1rem;
   transition:border-color .25s ease;
 }
@@ -673,11 +686,11 @@ footer{
           <form id="pw-form" novalidate>
             <div class="field">
               <label for="pw-nm">Name</label>
-              <input id="pw-nm" type="text" autocomplete="name" placeholder="Your name">
+              <input id="pw-nm" type="text" autocomplete="name" placeholder="Your name" required aria-required="true">
             </div>
             <div class="field">
               <label for="pw-em">Email</label>
-              <input id="pw-em" type="email" autocomplete="email" placeholder="you@example.com">
+              <input id="pw-em" type="email" autocomplete="email" placeholder="you@example.com" required aria-required="true">
             </div>
             <div class="qty-row">
               <div class="field">
@@ -812,9 +825,10 @@ footer{
 
         <div class="craft">
           <figure class="film">
-            <video src="assets/ritual-film.mp4" poster="assets/ritual-film-poster.jpg"
+            <video id="craft-film" src="assets/ritual-film.mp4" poster="assets/ritual-film-poster.jpg"
                    autoplay muted loop playsinline preload="metadata"
                    aria-label="Ritual eau de parfum, worn by candlelight"></video>
+            <button type="button" class="vid-toggle" data-video="craft-film" aria-label="Pause video">Pause</button>
           </figure>
 
           <dl class="marks">
@@ -945,10 +959,11 @@ footer{
 
   <!-- ── contact ── -->
   <section class="contact" id="contact">
-    <video class="contact__bg" aria-hidden="true"
+    <video class="contact__bg" id="contact-film" aria-hidden="true"
       src="assets/ritual-contact.mp4" poster="assets/ritual-contact-poster.jpg"
       autoplay muted loop playsinline preload="metadata"></video>
     <div class="contact__veil" aria-hidden="true"></div>
+    <button type="button" class="vid-toggle vid-toggle--contact" data-video="contact-film" aria-label="Pause background video">Pause</button>
     <div class="wrap">
       <div class="contact__inner reveal">
         <h2 class="label">Contact</h2>
@@ -970,7 +985,7 @@ footer{
       <a href="https://instagram.com/the.house.of.vega">@the.house.of.vega</a>
       <a href="#contact">Contact</a>
     </nav>
-    <p class="foot__legal">Vega Botanica &middot; Ritual Eau de Parfum. Made in small batches in Maryland. External use only. Keep away from heat and open flame.<br><br>&copy; 2026 Vega Botanica.</p>
+    <p class="foot__legal">Vega Botanica &middot; Ritual Eau de Parfum. Made in small batches in Maryland. External use only. Keep away from heat and open flame.<br><br>We want this site to be usable by everyone, and we aim to meet WCAG&nbsp;2.1&nbsp;AA. If anything here is hard to read or use, write to <a href="mailto:help@vegabotanica.com">help@vegabotanica.com</a> and we will make it right.<br><br>&copy; 2026 Vega Botanica.</p>
   </div>
 </footer>
 
@@ -1017,6 +1032,23 @@ footer{
   }, { threshold:.12 });
   scts.forEach(function(s){ io2.observe(s); });
 })();
+/* ── video pause controls (WCAG 2.2.2) ── */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('button.vid-toggle').forEach(function(btn){
+    var vid = document.getElementById(btn.getAttribute('data-video'));
+    if(!vid) return;
+    function set(playing){
+      btn.textContent = playing ? 'Pause' : 'Play';
+      btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + (btn.classList.contains('vid-toggle--contact') ? ' background video' : ' video'));
+    }
+    if(reduce){ vid.removeAttribute('autoplay'); vid.pause(); set(false); }
+    btn.addEventListener('click', function(){
+      if(vid.paused){ vid.play(); set(true); } else { vid.pause(); set(false); }
+    });
+  });
+})();
+
 /* ── paperwhite orders ── */
 (function(){
   var KEY = "0bfe2e04-62ae-4b4d-bb3a-26f53a331fcc";
@@ -1054,10 +1086,13 @@ footer{
   var note = form.querySelector('.form-note'), btn = form.querySelector('button[type=submit]');
   form.addEventListener('submit', function(e){
     e.preventDefault(); note.classList.remove('err');
-    var name = document.getElementById('pw-nm').value.trim();
-    var em = document.getElementById('pw-em').value.trim();
+    var nmEl = document.getElementById('pw-nm'), emEl = document.getElementById('pw-em');
+    var name = nmEl.value.trim();
+    var em = emEl.value.trim();
     var n15 = +q15.value, n45 = +q45.value, t = 15*n15 + 45*n45;
-    if(!name || !em){ note.textContent = 'We need your name and email to confirm the order.'; note.classList.add('err'); return; }
+    nmEl.setAttribute('aria-invalid', name ? 'false' : 'true');
+    emEl.setAttribute('aria-invalid', em ? 'false' : 'true');
+    if(!name || !em){ note.textContent = 'We need your name and email to confirm the order.'; note.classList.add('err'); (name ? emEl : nmEl).focus(); return; }
     if(!n15 && !n45){ note.textContent = 'Choose at least one vase.'; note.classList.add('err'); return; }
     if(document.getElementById('pw-web').value) return;
     var day = daySel.value, msg = document.getElementById('pw-msg').value;

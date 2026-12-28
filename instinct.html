@@ -53,6 +53,9 @@
   textarea{ min-height:4.5rem; resize:vertical; }
   textarea:focus, input:focus{ outline:none; border-color:var(--gold-hi); }
   .opt{ font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  label.q-text, label.q-label{ display:block; }
+  ::placeholder{ color:var(--muted); }
+  :where(a,button,input,textarea,select):focus-visible{ outline:1px solid var(--gold-hi); outline-offset:3px; }
   .send{
     width:100%; margin-top:.4rem; padding:1.05rem 0;
     font-family:var(--body); font-weight:500; font-size:.875rem; letter-spacing:.32em; text-transform:uppercase;
@@ -69,7 +72,7 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <img class="logo" src="assets/logo-gold.png" alt="Vega Botanica">
   <h1>INSTINCT</h1>
   <p class="lede">Sometimes the body senses what the mind has yet to discover.</p>
@@ -78,73 +81,73 @@
   <form id="f" novalidate>
     <div class="q">
       <p class="q-label">One</p>
-      <p class="q-text">Your first impression of Instinct?</p>
-      <div class="scale" data-q="impression">
-        <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
+      <p class="q-text" id="qt-impression">Your first impression of Instinct?</p>
+      <div class="scale" data-q="impression" role="group" aria-labelledby="qt-impression" aria-describedby="ends-impression">
+        <button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button>
       </div>
-      <div class="ends"><span>Not for me</span><span>Obsessed</span></div>
+      <div class="ends" id="ends-impression"><span>1 &mdash; Not for me</span><span>5 &mdash; Obsessed</span></div>
     </div>
 
     <div class="q">
       <p class="q-label">Two</p>
-      <p class="q-text">How likely are you to purchase a full bottle?</p>
-      <div class="scale" data-q="purchase">
-        <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
+      <p class="q-text" id="qt-purchase">How likely are you to purchase a full bottle?</p>
+      <div class="scale" data-q="purchase" role="group" aria-labelledby="qt-purchase" aria-describedby="ends-purchase">
+        <button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button>
       </div>
-      <div class="ends"><span>Unlikely</span><span>Take my money</span></div>
+      <div class="ends" id="ends-purchase"><span>1 &mdash; Unlikely</span><span>5 &mdash; Take my money</span></div>
     </div>
 
     <div class="q">
       <p class="q-label">Three</p>
-      <p class="q-text">When you buy a fragrance, how much does it matter to you that it&rsquo;s made from real plants, not man-made ingredients?</p>
-      <div class="scale" data-q="botanical">
-        <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
+      <p class="q-text" id="qt-botanical">When you buy a fragrance, how much does it matter to you that it&rsquo;s made from real plants, not man-made ingredients?</p>
+      <div class="scale" data-q="botanical" role="group" aria-labelledby="qt-botanical" aria-describedby="ends-botanical">
+        <button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button>
       </div>
-      <div class="ends"><span>Doesn&rsquo;t matter</span><span>Essential</span></div>
+      <div class="ends" id="ends-botanical"><span>1 &mdash; Doesn&rsquo;t matter</span><span>5 &mdash; Essential</span></div>
     </div>
 
     <div class="q">
       <p class="q-label">Four</p>
-      <p class="q-text">We pour in small batches, so you decide what exists next. Which of these would you try? <span class="opt">tap all that tempt you</span></p>
-      <div class="chips" id="chips">
-        <button type="button">Fresh wet soil &mdash; rain on a garden</button>
-        <button type="button">Deep green forest</button>
-        <button type="button">White florals, like Ritual</button>
-        <button type="button">Smoke &amp; leather</button>
-        <button type="button">Amber &amp; incense</button>
-        <button type="button">Bright citrus</button>
-        <button type="button">Something sweeter</button>
+      <p class="q-text" id="qt-chips">We pour in small batches, so you decide what exists next. Which of these would you try? <span class="opt">tap all that tempt you</span></p>
+      <div class="chips" id="chips" role="group" aria-labelledby="qt-chips">
+        <button type="button" aria-pressed="false">Fresh wet soil &mdash; rain on a garden</button>
+        <button type="button" aria-pressed="false">Deep green forest</button>
+        <button type="button" aria-pressed="false">White florals, like Ritual</button>
+        <button type="button" aria-pressed="false">Smoke &amp; leather</button>
+        <button type="button" aria-pressed="false">Amber &amp; incense</button>
+        <button type="button" aria-pressed="false">Bright citrus</button>
+        <button type="button" aria-pressed="false">Something sweeter</button>
       </div>
     </div>
 
     <div class="q">
       <p class="q-label">Five</p>
-      <p class="q-text">What&rsquo;s your favorite fragrance &mdash; from anyone, any brand?</p>
+      <label class="q-text" for="fav">What&rsquo;s your favorite fragrance &mdash; from anyone, any brand?</label>
       <input type="text" id="fav" maxlength="120" placeholder="Name it, we won&rsquo;t be jealous">
     </div>
 
     <div class="q">
       <p class="q-label">If you like <span class="opt">&middot; optional</span></p>
-      <p class="q-text">What did it remind you of?</p>
+      <label class="q-text" for="memory">What did it remind you of?</label>
       <textarea id="memory" maxlength="500" placeholder="A place, a person, a season&hellip;"></textarea>
     </div>
 
     <div class="q">
-      <p class="q-label">Hear about the first pour <span class="opt">&middot; optional</span></p>
+      <label class="q-label" for="email">Hear about the first pour <span class="opt">&middot; optional</span></label>
       <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
     </div>
 
-    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="send" type="submit">Send</button>
-    <p class="note" id="note"></p>
+    <p class="note" id="note" role="status" aria-live="polite"></p>
   </form>
 
-  <div id="done">
+  <div id="done" role="status">
     <div class="rule"></div>
     <p class="big">Thank you. Your nose just helped shape what Instinct becomes.</p>
     <p class="sub" style="margin-top:1.4rem;">vegabotanica.com</p>
   </div>
-</div>
+</main>
 
 <script>
 (function(){
@@ -153,13 +156,15 @@
   document.querySelectorAll('.scale').forEach(function(sc){
     sc.addEventListener('click', function(e){
       var b = e.target.closest('button'); if(!b) return;
-      sc.querySelectorAll('button').forEach(function(x){ x.classList.remove('sel'); });
-      b.classList.add('sel');
+      sc.querySelectorAll('button').forEach(function(x){ x.classList.remove('sel'); x.setAttribute('aria-pressed','false'); });
+      b.classList.add('sel'); b.setAttribute('aria-pressed','true');
       answers[sc.dataset.q] = b.textContent;
     });
   });
   document.getElementById('chips').addEventListener('click', function(e){
-    var b = e.target.closest('button'); if(b) b.classList.toggle('sel');
+    var b = e.target.closest('button'); if(!b) return;
+    b.classList.toggle('sel');
+    b.setAttribute('aria-pressed', b.classList.contains('sel') ? 'true' : 'false');
   });
   var form = document.getElementById('f'), note = document.getElementById('note');
   form.addEventListener('submit', function(e){
